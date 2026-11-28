@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-novachat-aec94083-64d8-47fc-bc20-6a69a00165bf</string>
+    <string name="recaptcha_site_key" translatable="false">6LcqrjYuAAAAAI3Jgf1wHWD8Wpj-wYL2K7HCBP_b</string>
+</resources>

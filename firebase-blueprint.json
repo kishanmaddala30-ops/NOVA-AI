@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A multi-turn AI assistant chat thread owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the conversation (1..120 chars)."
+        },
+        "modelId": {
+          "type": "string",
+          "enum": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
+          "description": "Selected Gemini model identifier for this conversation."
+        },
+        "personaId": {
+          "type": "string",
+          "enum": ["assistant", "coder", "writer", "tutor", "concise"],
+          "description": "Selected assistant persona preset."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Snippet of the latest message in the thread (0..300 chars)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total persisted messages in this conversation."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the user pinned this conversation to the top of the drawer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "modelId",
+        "personaId",
+        "lastMessagePreview",
+        "messageCount",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user prompt or assistant response inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Denormalized owner UID matching Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Author role in the chat turn."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text (1..100000 chars)."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Optional Gemini model ID that produced this reply."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether an image attachment was included with this prompt."
+        },
+        "attachmentLabel": {
+          "type": "string",
+          "description": "Optional descriptive label for an attached image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "text",
+        "hasAttachment",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Per-user AI assistant conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Ordered turns belonging to a user's conversation."
+    }
+  }
+}
